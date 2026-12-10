@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="bauhaus">
+  <title>Poster Interaktif: Active &amp; Passive Voice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Bauhaus style tokens */
+      --background: #f5f0e8;
+      --surface-container-low: #f2ede5;
+      --surface-container: #eee9e0;
+      --surface-container-high: #e8e3da;
+
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a4a4a;
+
+      --outline: #1a1a1a;
+      --outline-variant: #d0cbc3;
+
+      --primary: #1a1a1a;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #e63b2e;
+      --tertiary: #0055ff;
+      --on-tertiary: #ffffff;
+      --error: #cc0000;
+      --on-error: #ffffff;
+
+      --data-1: #e63b2e;
+      --data-2: #0055ff;
+      --data-3: #1a1a1a;
+      --data-4: #9a7300;
+      --data-context: #b5afa5;
+
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Grotesk', sans-serif;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* 3. Shared semantic, focus, type scale, spacing, and motion tokens */
+      --positive: #11613b;
+      --positive-bg: #dcf2e6;
+      --error-bg: #fce4e4;
+      --warning: #9a7300;
+      --warning-bg: #fff4cc;
+      --focus: #0055ff;
+
+      --display-size: clamp(2.15rem, 1.4rem + 2.4vw, 3.5rem);
+      --headline-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.95rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Typography helpers */
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .kicker-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+    .kicker-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .poster-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin: var(--space-md) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .poster-title mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+      box-decoration-break: clone;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .label-caps {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Bauhaus blocks & section headers */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .block-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .block-surface {
+      background: var(--surface-container);
+    }
+
+    .section-open {
+      --accent: var(--tertiary);
+      border-top: var(--space-sm) solid var(--accent);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-open.accent-red { --accent: var(--secondary); }
+    .section-open.accent-yellow { --accent: var(--primary-container); }
+    .section-open.accent-black { --accent: var(--primary); }
+
+    .divider {
+      border: 0;
+      border-top: var(--rule-heavy);
+      margin-block: var(--space-md);
+    }
+
+    /* Asymmetric header layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-2px, -2px);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-blue {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .btn-blue:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* KPI / Dashboard Block */
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      border-bottom: var(--border-thick);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kpi-big {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2.4rem, 1.8rem + 1.5vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .chart-box {
+      min-height: 155px;
+      width: 100%;
+    }
+
+    /* Interactive Sentence Transformer */
+    .transformer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .voice-toggle-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-medium);
+      margin-bottom: var(--space-md);
+    }
+    .syntax-stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: stretch;
+      margin-block: var(--space-md);
+    }
+    .syntax-slot {
+      flex: 1 1 130px;
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .syntax-slot.role-subject { background: var(--primary-container); }
+    .syntax-slot.role-verb { background: var(--tertiary); color: var(--on-tertiary); }
+    .syntax-slot.role-verb .slot-tag { color: var(--on-tertiary); opacity: 0.9; }
+    .syntax-slot.role-object { background: var(--surface-container-high); }
+    .syntax-slot.role-agent { background: var(--surface-container); border-style: dashed; }
+    .slot-tag {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .slot-word {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.25;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      box-shadow: var(--offset-shadow);
+    }
+    table.grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.grammar-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-thick);
+    }
+    table.grammar-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.grammar-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .code-tag {
+      display: inline-block;
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      padding: 0.1rem 0.4rem;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      border-radius: var(--rounded);
+    }
+
+    /* 4-Rule Infographic Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .rule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--border-medium);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .rule-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.15rem 0.55rem;
+      line-height: 1.1;
+    }
+    .rule-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .callout-strip {
+      border-left: 6px solid var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .callout-strip.strip-blue { border-left-color: var(--tertiary); }
+    .callout-strip.strip-black { border-left-color: var(--primary); }
+
+    .verb-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .verb-chip {
+      border: var(--border-medium);
+      padding: 0.25rem 0.5rem;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      background: var(--background);
+      border-radius: var(--rounded);
+    }
+    .verb-chip.is-intransitive {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .verb-chip.is-get {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Interactive Exercises Layout */
+    .skill-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .skill-score-badge {
+      border: var(--border-thick);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .exercise-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .exercise-item {
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--background);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .exercise-item.state-correct {
+      border-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .exercise-item.state-wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .input-group {
+      flex: 1 1 240px;
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-sm);
+      border: 0;
+      border-bottom: var(--border-thick);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: 0;
+      font-weight: 500;
+    }
+    .select-input {
+      padding-right: 2rem;
+    }
+    .text-input:focus, .select-input:focus {
+      border-bottom-color: var(--tertiary);
+    }
+
+    .feedback-box {
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-left: 4px solid var(--outline);
+      background: var(--surface-container-low);
+    }
+    .feedback-box.ok {
+      border-left-color: var(--positive);
+      color: var(--positive);
+    }
+    .feedback-box.err {
+      border-left-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Word diff pills for dictation */
+    .diff-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: var(--space-xs);
+    }
+    .diff-word {
+      padding: 0.15rem 0.4rem;
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .diff-word.match { background: var(--positive-bg); color: var(--positive); border-color: var(--positive); }
+    .diff-word.miss { background: var(--error-bg); color: var(--error); border-color: var(--error); }
+
+    /* Speaking cards */
+    .speaking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .drill-card {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .drill-card.status-mastered {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .drill-card.status-retry {
+      background: var(--warning-bg);
+    }
+
+    /* Reading interactive passage */
+    .reading-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .passage-prose p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+      line-height: 1.75;
+    }
+    .verb-token {
+      display: inline-block;
+      border: var(--border-medium);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      padding: 0.05rem 0.4rem;
+      margin-inline: 0.1rem;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      line-height: 1.35;
+      min-height: 32px;
+    }
+    .verb-token.guess-A {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+    .verb-token.guess-P {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .verb-token.checked-ok {
+      outline: 3px solid var(--positive);
+      outline-offset: 1px;
+    }
+    .verb-token.checked-err {
+      outline: 3px solid var(--error);
+      outline-offset: 1px;
+    }
+
+    .mc-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .mc-btn {
+      text-align: left;
+      justify-content: flex-start;
+      text-transform: none;
+      letter-spacing: 0;
+      font-family: var(--font-body);
+      font-weight: 500;
+    }
+    .mc-btn.selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Responsive rules */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .syntax-stage { flex-direction: column; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .transformer-grid,
+      .rules-grid,
+      .reading-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .block {
+        padding: var(--space-md);
+        box-shadow: var(--offset-shadow-sm);
+      }
+      .input-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER & PROGRESS DASHBOARD -->
+    <header class="hero-grid">
+      <div class="block">
+        <span class="kicker">Poster Grammar Interaktif &bull; 4 Keterampilan Bahasa</span>
+        <h1 class="poster-title">Struktur Aktif &amp; <mark>Passive Voice</mark></h1>
+        <p class="muted">
+          Panduan visual lengkap kalimat aktif dan pasif bahasa Inggris berdasarkan modul ajar sumber: rumus lintas <em>tenses</em>, penggunaan <em>agent</em> vs. <em>no-agent</em>, verba dua objek, konstruksi <em>get-passive</em>, hingga jebakan verba transitif/intransitif—terintegrasi dengan latihan interaktif <strong>Listening, Speaking, Reading,</strong> dan <strong>Writing</strong>.
+        </p>
+        <nav class="jump-nav" aria-label="Navigasi Bagian Poster">
+          <a class="jump-link" href="#sec-tenses"><i data-lucide="layers" aria-hidden="true"></i> Rumus &amp; Tenses</a>
+          <a class="jump-link" href="#sec-rules"><i data-lucide="book-open" aria-hidden="true"></i> 4 Aturan Kritis</a>
+          <a class="jump-link" href="#sec-listening"><i data-lucide="headphones" aria-hidden="true"></i> 01 Listening</a>
+          <a class="jump-link" href="#sec-speaking"><i data-lucide="mic" aria-hidden="true"></i> 02 Speaking</a>
+          <a class="jump-link" href="#sec-reading"><i data-lucide="file-text" aria-hidden="true"></i> 03 Reading</a>
+          <a class="jump-link" href="#sec-writing"><i data-lucide="pen-tool" aria-hidden="true"></i> 04 Writing</a>
+        </nav>
+      </div>
+
+      <aside class="block block-yellow" aria-label="Dasbor Kemajuan Belajar">
+        <div class="kpi-top">
+          <div>
+            <span class="label-caps">Progres Penguasaan Total</span>
+            <div class="kpi-big" id="kpi-percent">0%</div>
+          </div>
+          <div style="text-align: right;">
+            <span class="label-caps">Skor Selesai</span>
+            <div class="subhead" style="margin: 0;" id="kpi-fraction">0 / 45</div>
+          </div>
+        </div>
+        <div id="mastery-chart" class="chart-box" role="img" aria-label="Grafik batang penguasaan 4 keterampilan bahasa"></div>
+        <p id="dashboard-status-msg" style="margin: var(--space-sm) 0 0 0; font-size: 0.875rem; font-weight: 600;">
+          Belum ada latihan selesai. Mulai dari bagian mana saja di bawah ini!
+        </p>
+        <div class="kpi-actions">
+          <button type="button" class="btn btn-sm" onclick="exportProgressReport()">
+            <i data-lucide="download" aria-hidden="true"></i> Ekspor Hasil (.txt)
+          </button>
+          <button type="button" class="btn btn-sm" id="btn-reset-progress" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset Progres
+          </button>
+        </div>
+      </aside>
+    </header>
+
+    <!-- SECTION 1: SENTENCE TRANSFORMER & TENSE MATRIX -->
+    <section id="sec-tenses" class="section-open">
+      <div>
+        <span class="kicker kicker-blue">Bagian 01 &bull; Anatomi &amp; Matriks Tenses</span>
+        <h2 class="section-heading">Bagaimana Kalimat Aktif Berubah Menjadi Pasif?</h2>
+        <p class="muted">
+          Pada kalimat <strong>Aktif</strong>, subjek adalah pelaku aksi (<em>subject performs the action</em>). Pada kalimat <strong>Pasif</strong>, objek kalimat aktif berpindah menjadi subjek (penerima aksi), diikuti bentuk kata kerja <strong>to be</strong> sesuai <em>tense</em> + <strong>Past Participle (V3)</strong>.
+        </p>
+      </div>
+
+      <div class="transformer-grid">
+        <div class="block card-wrapper">
+          <div class="voice-toggle-bar">
+            <div>
+              <span class="label-caps">Simulator Struktur Kalimat</span>
+              <div class="subhead" id="sim-tense-title" style="margin: 0;">Simple Past (Kopi)</div>
+            </div>
+            <div style="display: flex; gap: var(--space-xs);">
+              <button type="button" class="btn btn-sm is-active" id="btn-mode-active" onclick="setSimulatorVoice('active')">Kalimat Aktif</button>
+              <button type="button" class="btn btn-sm" id="btn-mode-passive" onclick="setSimulatorVoice('passive')">Kalimat Pasif</button>
+            </div>
+          </div>
+
+          <div class="preset-row" role="group" aria-label="Pilih Contoh Kalimat">
+            <button type="button" class="btn btn-sm is-active" id="preset-0" onclick="selectSimPreset(0)">Simple Past</button>
+            <button type="button" class="btn btn-sm" id="preset-1" onclick="selectSimPreset(1)">Simple Present</button>
+            <button type="button" class="btn btn-sm" id="preset-2" onclick="selectSimPreset(2)">Present Continuous</button>
+            <button type="button" class="btn btn-sm" id="preset-3" onclick="selectSimPreset(3)">Present Perfect</button>
+            <button type="button" class="btn btn-sm" id="preset-4" onclick="selectSimPreset(4)">Modal (Can)</button>
+            <button type="button" class="btn btn-sm" id="preset-5" onclick="selectSimPreset(5)">Pronomina (She/Him)</button>
+          </div>
+
+          <div class="syntax-stage" id="syntax-stage" aria-live="polite"></div>
+
+          <div class="callout-strip strip-blue" id="sim-explanation"></div>
+        </div>
+
+        <div class="block block-surface">
+          <span class="kicker">Catatan Tata Bahasa Kunci</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Aturan Bentuk Pasif (Form)</h3>
+          <ul class="rule-list">
+            <li><strong>Rumus Utama:</strong> <span class="code-tag">be + Past Participle (V3)</span>. Untuk verba beraturan, tambahkan <em>-ed</em> (<em>play &rarr; played</em>). Penunjuk <em>tense</em> selalu berada pada kata kerja <strong>be</strong>.</li>
+            <li><strong>Posisi Adverbia:</strong> Kata keterangan seperti <em>already</em> atau <em>never</em> diletakkan di antara kata kerja bantu dan verba utama: <em>&ldquo;The winners&rsquo; names <strong>were already known</strong>.&rdquo;</em> / <em>&ldquo;Winners <strong>are never announced</strong> ahead of time.&rdquo;</em></li>
+            <li><strong>Dua Verba dengan &ldquo;and&rdquo;:</strong> Jangan ulangi <em>be</em>: <em>&ldquo;The Oscar ceremony <strong>is televised and seen</strong> by millions.&rdquo;</em></li>
+            <li><strong>Kalimat Negatif &amp; Tanya:</strong> Gunakan bentuk <strong>be</strong>, JANGAN pernah memakai <em>do, does,</em> atau <em>did</em> (Salah: <em>didn&rsquo;t filmed</em> &rarr; Benar: <em>wasn&rsquo;t filmed</em>; <em>Was it filmed in Hollywood?</em>).</li>
+            <li><strong>Pergeseran Pronomina:</strong> Setelah kata <em>by</em>, gunakan <em>object pronoun</em>: <em>She saw him &rarr; He was seen <strong>by her</strong></em>; <em>They helped us &rarr; We were helped <strong>by them</strong></em>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tense Table with filter -->
+      <div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-sm);">
+          <h3 class="subhead" style="margin: 0;">Matriks Perubahan Lintas Tenses &amp; Modal</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);" role="group" aria-label="Filter Kelompok Tense">
+            <button type="button" class="btn btn-sm is-active" id="tf-all" onclick="filterTenseTable('all')">Semua (10)</button>
+            <button type="button" class="btn btn-sm" id="tf-simple" onclick="filterTenseTable('simple')">Simple</button>
+            <button type="button" class="btn btn-sm" id="tf-continuous" onclick="filterTenseTable('continuous')">Continuous</button>
+            <button type="button" class="btn btn-sm" id="tf-perfect" onclick="filterTenseTable('perfect')">Perfect</button>
+            <button type="button" class="btn btn-sm" id="tf-future" onclick="filterTenseTable('future')">Future &amp; Modal</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th>Tense / Modal</th>
+                <th>Pola Pasif (Be + V3)</th>
+                <th>Contoh Aktif</th>
+                <th>Contoh Pasif</th>
+              </tr>
+            </thead>
+            <tbody id="tense-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 2: 4 CRITICAL GRAMMAR RULES -->
+    <section id="sec-rules" class="section-open accent-red">
+      <div>
+        <span class="kicker">Bagian 02 &bull; Infografis 4 Aturan Kritis</span>
+        <h2 class="section-heading">Kapan Memakai Pasif, Dua Objek, Transitif, dan &lsquo;Get&rsquo;</h2>
+        <p class="muted">
+          Empat blok aturan ini merangkum seluruh kaidah pemakaian aktif vs. pasif dari materi sumber agar Anda terhindar dari kesalahan paling sering terjadi.
+        </p>
+      </div>
+
+      <div class="rules-grid">
+        <!-- Rule 1: Agent vs No-Agent -->
+        <article class="block">
+          <div class="rule-header">
+            <h3 class="subhead" style="margin: 0;">Agent vs. Tanpa Agent</h3>
+            <span class="rule-num">01</span>
+          </div>
+          <div style="display: flex; gap: var(--space-xs); margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-sm is-active" id="btn-agent-no" onclick="toggleAgentTab('no')">Tanpa Agent (Lebih Sering)</button>
+            <button type="button" class="btn btn-sm" id="btn-agent-yes" onclick="toggleAgentTab('yes')">Dengan Agent (by &hellip;)</button>
+          </div>
+          <div id="agent-panel-no">
+            <ul class="rule-list">
+              <li><strong>Pelaku tidak diketahui:</strong> <em>My bike has been stolen.</em> / <em>My wallet was stolen last week.</em></li>
+              <li><strong>Pelaku sudah jelas (obvious):</strong> <em>He was arrested</em> (oleh polisi). / <em>Oscar night has been televised since 1953.</em></li>
+              <li><strong>Pelaku tidak penting:</strong> <em>The road is being repaired.</em> / <em>The invitations have been sent out.</em></li>
+              <li><strong>Orang pada umumnya (formal vs. percakapan):</strong> <em>Parcels can be collected from the Post Office</em> (formal) vs. <em>You can collect parcels&hellip;</em> / <em>They sell popcorn&hellip;</em> (percakapan).</li>
+              <li><strong>Menyembunyikan identitas:</strong> <em>I was told that you like movies.</em></li>
+              <li><strong>Tulisan ilmiah &amp; faktual:</strong> <em>The chemical is placed in a test tube and the data entered into the computer.</em></li>
+            </ul>
+            <div class="callout-strip">
+              <strong>Peringatan:</strong> Jangan tulis agen yang tidak spesifik! Salah: <em>Spanish is spoken <u>by people</u> in Mexico.</em>
+            </div>
+          </div>
+          <div id="agent-panel-yes" class="hidden">
+            <ul class="rule-list">
+              <li><strong>Pelaku spesifik yang mencipta/menemukan:</strong> Sering dipakai dengan verba <em>made, discovered, invented, designed, built, wrote, painted, composed</em>. Contoh: <em>The Mona Lisa was painted <strong>by Leonardo Da Vinci</strong>.</em> / <em>The movie projector was invented <strong>by Thomas Edison</strong>.</em></li>
+              <li><strong>Menjaga kesinambungan subjek:</strong> <em>The first Oscar ceremony took place in 1929. <strong>It</strong> was attended <strong>by 250 people</strong>.</em></li>
+              <li><strong>Menggeser fokus &amp; informasi baru di akhir:</strong> <em>Three books are used regularly. The books were written <strong>by Dr. Bell</strong>.</em></li>
+              <li><strong>Menghindari subjek terlalu panjang:</strong> <em>I was surprised <strong>by how well the students did in the test</strong>.</em></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Rule 2: Verbs with Two Objects & Subordinate Clauses -->
+        <article class="block">
+          <div class="rule-header">
+            <h3 class="subhead" style="margin: 0;">Verba Dua Objek &amp; Klausa Subordinat</h3>
+            <span class="rule-num">02</span>
+          </div>
+          <p style="margin-top: 0;">Verba seperti <strong>give, ask, offer, teach, tell, lend, promise, sell, throw, show, send, write, pay, bring</strong> memiliki dua objek (Indirect Object &amp; Direct Object) sehingga dapat membentuk <strong>dua kalimat pasif</strong>:</p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-bottom: var(--space-sm);">
+            <button type="button" class="btn btn-sm is-active" id="two-obj-0" onclick="selectTwoObjMode(0)">Aktif</button>
+            <button type="button" class="btn btn-sm" id="two-obj-1" onclick="selectTwoObjMode(1)">Pasif 1 (I.O. Subjek)</button>
+            <button type="button" class="btn btn-sm" id="two-obj-2" onclick="selectTwoObjMode(2)">Pasif 2 (D.O. + to)</button>
+          </div>
+          <div class="callout-strip strip-blue" id="two-obj-display" style="margin-top: 0; margin-bottom: var(--space-md);"></div>
+          <ul class="rule-list">
+            <li><strong>Klausa Subordinat:</strong> <em>I thought that Mary had kissed John</em> &rarr; <em>I thought that <strong>John had been kissed by Mary</strong>.</em></li>
+            <li><strong>Passive Gerund &amp; Infinitive:</strong> <em>The child loves <strong>being cuddled</strong>.</em> / <em>She would like <strong>to be promoted</strong>.</em></li>
+          </ul>
+        </article>
+
+        <!-- Rule 3: Transitive vs. Intransitive -->
+        <article class="block">
+          <div class="rule-header">
+            <h3 class="subhead" style="margin: 0;">Transitif vs. Intransitif (Jebakan!)</h3>
+            <span class="rule-num">03</span>
+          </div>
+          <p style="margin-top: 0;">Hanya verba <strong>transitif</strong> (punya objek) yang bisa dipasifkan. Verba <strong>intransitif</strong> tidak memiliki objek dan <strong>tidak pernah</strong> memiliki bentuk pasif:</p>
+          <div class="verb-chip-grid" aria-label="Daftar verba intransitif yang tidak bisa dipasifkan">
+            <span class="verb-chip is-intransitive">agree</span>
+            <span class="verb-chip is-intransitive">arrive</span>
+            <span class="verb-chip is-intransitive">become</span>
+            <span class="verb-chip is-intransitive">come</span>
+            <span class="verb-chip is-intransitive">die</span>
+            <span class="verb-chip is-intransitive">fall</span>
+            <span class="verb-chip is-intransitive">go</span>
+            <span class="verb-chip is-intransitive">happen</span>
+            <span class="verb-chip is-intransitive">live</span>
+            <span class="verb-chip is-intransitive">occur</span>
+            <span class="verb-chip is-intransitive">rain</span>
+            <span class="verb-chip is-intransitive">remain</span>
+            <span class="verb-chip is-intransitive">seem</span>
+            <span class="verb-chip is-intransitive">sleep</span>
+            <span class="verb-chip is-intransitive">stay</span>
+            <span class="verb-chip is-intransitive">work</span>
+          </div>
+          <div class="callout-strip" style="margin-top: var(--space-md);">
+            <strong>Salah:</strong> <em>The accident <u>was happened</u> at 10:30 p.m.</em> / <em>Her grandfather <u>was died</u>.</em><br>
+            <strong>Catatan:</strong> <em>Walt Disney <strong>was born</strong> in 1901. He <strong>died</strong> in 1966.</em> (<em>Born</em> adalah adjektiva, bukan bentuk pasif dari <em>die</em>).
+          </div>
+          <div style="margin-top: var(--space-md);">
+            <span class="label-caps">Verba Bermakna Ganda (Kontekstual)</span>
+            <div style="display: flex; gap: var(--space-xs); margin-top: var(--space-xs);">
+              <button type="button" class="btn btn-sm is-active" id="dual-btn-0" onclick="selectDualVerb(0)">leave</button>
+              <button type="button" class="btn btn-sm" id="dual-btn-1" onclick="selectDualVerb(1)">change</button>
+              <button type="button" class="btn btn-sm" id="dual-btn-2" onclick="selectDualVerb(2)">move</button>
+            </div>
+            <div class="callout-strip strip-black" id="dual-verb-box" style="margin-top: var(--space-xs);"></div>
+          </div>
+        </article>
+
+        <!-- Rule 4: Passive with Get -->
+        <article class="block">
+          <div class="rule-header">
+            <h3 class="subhead" style="margin: 0;">Passive Voice dengan &lsquo;Get&rsquo;</h3>
+            <span class="rule-num">04</span>
+          </div>
+          <p style="margin-top: 0;">Dalam percakapan informal, <strong>get</strong> sering menggantikan <strong>be</strong> untuk verba yang menyatakan <strong>aksi atau perubahan</strong> (<em>action/change</em>):</p>
+          <div class="verb-chip-grid">
+            <span class="verb-chip is-get">get paid</span>
+            <span class="verb-chip is-get">get hired</span>
+            <span class="verb-chip is-get">get fired / sacked</span>
+            <span class="verb-chip is-get">get laid off</span>
+            <span class="verb-chip is-get">get shot</span>
+            <span class="verb-chip is-get">get killed</span>
+            <span class="verb-chip is-get">get injured</span>
+            <span class="verb-chip is-get">get stolen</span>
+            <span class="verb-chip is-get">get caught</span>
+            <span class="verb-chip is-get">get knocked off</span>
+          </div>
+          <ul class="rule-list" style="margin-top: var(--space-md);">
+            <li><strong>Tanya &amp; Negatif pakai do/does/did:</strong> <em>How much <strong>do</strong> actors <strong>get paid</strong>?</em> / <em>She <strong>didn&rsquo;t get paid</strong> last Friday.</em> (Salah: <em>She wasn&rsquo;t get paid</em> / <em>Were you get fired?</em>).</li>
+            <li><strong>Tanpa Agent:</strong> Biasanya tidak memakai <em>by + agent</em>. Salah: <em>Reagan got shot <u>by John Hinckley</u></em> &rarr; Benar: <em>Reagan <strong>was shot</strong> by John Hinckley</em> atau <em>Reagan <strong>got shot</strong> in 1981</em>.</li>
+            <li><strong>Bukan Verba Keadaan:</strong> Gunakan <em>be</em> untuk perasaan/keadaan: <em>Charlie Chaplin <strong>was loved</strong> by millions</em> (BUKAN <em>got loved</em>).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SKILL 01: LISTENING -->
+    <section id="sec-listening" class="section-open">
+      <div class="skill-header-row">
+        <div>
+          <span class="kicker kicker-blue">Keterampilan 01 &bull; Listening (Menyimak)</span>
+          <h2 class="section-heading">Latihan Gap-Fill &amp; Dikte Audio</h2>
+          <p class="muted">
+            Tekan tombol <strong>Putar Audio</strong> untuk mendengarkan kalimat bahasa Inggris (dibacakan melalui sintesis suara browser). Atur kecepatan bicara jika perlu, atau buka skrip petunjuk bila audio tidak tersedia di perangkat Anda.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <div>
+            <label for="speech-rate" class="field-label">Kecepatan Audio</label>
+            <select id="speech-rate" class="select-input" style="min-width: 140px;" onchange="setSpeechRate(this.value)">
+              <option value="0.75">0.75x (Lambat)</option>
+              <option value="0.95" selected>0.95x (Normal)</option>
+              <option value="1.15">1.15x (Cepat)</option>
+            </select>
+          </div>
+          <div class="skill-score-badge" id="score-listening">Listening: 0 / 9</div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="subhead">Bagian A: Listening Gap-Fill (Lengkapi Bentuk Pasif yang Didengar)</h3>
+        <div class="exercise-list" id="listening-gap-list"></div>
+      </div>
+
+      <div class="block">
+        <h3 class="subhead">Bagian B: Dictation Practice (Ketik Kalimat Lengkap yang Anda Dengar)</h3>
+        <p class="muted" style="margin-top: 0;">Sistem memeriksa setiap kata secara real-time dan menandai kata yang sudah tepat maupun yang perlu diperbaiki.</p>
+        <div class="exercise-list" id="listening-dict-list"></div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SKILL 02: SPEAKING -->
+    <section id="sec-speaking" class="section-open accent-yellow">
+      <div class="skill-header-row">
+        <div>
+          <span class="kicker kicker-yellow">Keterampilan 02 &bull; Speaking (Berbicara)</span>
+          <h2 class="section-heading">Kartu Latihan Transformasi Lisan (Oral Drills)</h2>
+          <p class="muted">
+            Baca atau dengarkan kalimat pemicu (Aktif/Situasi), ucapkan bentuk <strong>Passive Voice</strong> secara lantang dalam bahasa Inggris, lalu uji dengan mikrofon (jika didukung browser) atau dengarkan model pengucapan dan catat kelancaran Anda.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);" role="group" aria-label="Filter Kartu Speaking">
+            <button type="button" class="btn btn-sm is-active" id="sf-all" onclick="filterSpeakingCards('all')">Semua (8)</button>
+            <button type="button" class="btn btn-sm" id="sf-tenses" onclick="filterSpeakingCards('tenses')">Tenses</button>
+            <button type="button" class="btn btn-sm" id="sf-twoobj" onclick="filterSpeakingCards('twoobj')">2 Objek</button>
+            <button type="button" class="btn btn-sm" id="sf-get" onclick="filterSpeakingCards('get')">Get-Passive</button>
+          </div>
+          <div class="skill-score-badge" id="score-speaking">Speaking: 0 / 8</div>
+        </div>
+      </div>
+
+      <div class="speaking-grid" id="speaking-cards-grid"></div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SKILL 03: READING -->
+    <section id="sec-reading" class="section-open accent-red">
+      <div class="skill-header-row">
+        <div>
+          <span class="kicker">Keterampilan 03 &bull; Reading (Membaca)</span>
+          <h2 class="section-heading">Teks Bacaan &ldquo;The Oscars&rdquo; &amp; Identifikasi Active vs. Passive</h2>
+          <p class="muted">
+            Diambil dari materi konteks Hollywood (<em>Active_Passive_cng.pdf</em>). Klik setiap verba yang disorot kuning di dalam teks untuk menandainya sebagai <strong>Aktif (A)</strong> atau <strong>Pasif (P)</strong>, lalu jawab pertanyaan pemahaman konteks di sebelah kanan.
+          </p>
+        </div>
+        <div class="skill-score-badge" id="score-reading">Reading: 0 / 16</div>
+      </div>
+
+      <div class="reading-layout">
+        <article class="block passage-prose">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); border-bottom: var(--border-medium); padding-bottom: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="label-caps">Teks Bacaan Sumber</span>
+              <h3 class="subhead" style="margin: 0;">The Oscars (Academy Awards)</h3>
+            </div>
+            <div style="display: flex; gap: var(--space-xs);">
+              <button type="button" class="btn btn-sm btn-primary" onclick="checkReadingVerbs()">Periksa Verba (10)</button>
+              <button type="button" class="btn btn-sm" onclick="speakText('The Academy Awards are given out every year to recognize outstanding work of movie actors, directors, and others. When the awards ceremony started in 1929, 15 awards were presented and the ceremony was attended by only 250 people. Tickets cost ten dollars. Today tickets are no longer sold to the general public. Until 1941, the winners names were already known before the ceremony. Since 1953, Oscar night has been televised and broadcast all over the world. This show is seen by hundreds of millions of people.')">
+                <i data-lucide="volume-2" aria-hidden="true"></i> Bacakan Teks
+              </button>
+            </div>
+          </div>
+
+          <p style="font-size: 0.875rem; font-weight: 600; background: var(--surface-container); padding: var(--space-xs) var(--space-sm); border-left: 4px solid var(--tertiary);">
+            Petunjuk klik: 1x klik = <span class="code-tag" style="background: var(--tertiary); color: var(--on-tertiary);">A (Aktif)</span> &bull; 2x klik = <span class="code-tag" style="background: var(--primary); color: var(--on-primary);">P (Pasif)</span> &bull; 3x klik = Reset.
+          </p>
+
+          <p>
+            The Academy Awards <button type="button" class="verb-token" id="vt-0" onclick="cycleVerbToken(0)">are given</button> out every year to recognize outstanding work of movie actors, directors, and others who are part of the movie-making industry.
+          </p>
+          <p>
+            When the awards ceremony <button type="button" class="verb-token" id="vt-1" onclick="cycleVerbToken(1)">started</button> in 1929, 15 awards <button type="button" class="verb-token" id="vt-2" onclick="cycleVerbToken(2)">were presented</button> and the ceremony <button type="button" class="verb-token" id="vt-3" onclick="cycleVerbToken(3)">was attended</button> by only 250 people. Tickets <button type="button" class="verb-token" id="vt-4" onclick="cycleVerbToken(4)">cost</button> $10, and anyone who could afford a ticket could attend. Today tickets <button type="button" class="verb-token" id="vt-5" onclick="cycleVerbToken(5)">are no longer sold</button> to the general public; invitations are sent only to people involved in making the movies.
+          </p>
+          <p>
+            Until 1941, the winners&rsquo; names <button type="button" class="verb-token" id="vt-6" onclick="cycleVerbToken(6)">were already known</button> before the ceremony and published in newspapers the night before. Now the names are placed in sealed envelopes.
+          </p>
+          <p>
+            Since 1953, Oscar night <button type="button" class="verb-token" id="vt-7" onclick="cycleVerbToken(7)">has been televised</button> and broadcast all over the world. This show <button type="button" class="verb-token" id="vt-8" onclick="cycleVerbToken(8)">is seen</button> by hundreds of millions of people. Viewers <button type="button" class="verb-token" id="vt-9" onclick="cycleVerbToken(9)">watch</button> as their favorite movie stars arrive looking beautiful and hopeful.
+          </p>
+
+          <div id="reading-verbs-feedback" class="feedback-box hidden" aria-live="polite"></div>
+        </article>
+
+        <div class="block">
+          <h3 class="subhead">Pemahaman Konteks &amp; Kaidah (6 Soal)</h3>
+          <div class="exercise-list" id="reading-mc-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SKILL 04: WRITING -->
+    <section id="sec-writing" class="section-open accent-black">
+      <div class="skill-header-row">
+        <div>
+          <span class="kicker">Keterampilan 04 &bull; Writing (Menulis)</span>
+          <h2 class="section-heading">Transformasi Kalimat &amp; Sunting Kesalahan (Error Correction)</h2>
+          <p class="muted">
+            Ubah kalimat aktif menjadi pasif (termasuk pola dua objek dan klausa subordinat), lalu perbaiki kesalahan tata bahasa paling sering muncul dari ringkasan materi sumber.
+          </p>
+        </div>
+        <div class="skill-score-badge" id="score-writing">Writing: 0 / 12</div>
+      </div>
+
+      <div class="transformer-grid">
+        <div class="block">
+          <h3 class="subhead">Bagian A: Transformasi Aktif ke Pasif (6 Soal)</h3>
+          <div class="exercise-list" id="writing-transform-list"></div>
+        </div>
+
+        <div class="block">
+          <h3 class="subhead">Bagian B: Editing &amp; Error Correction (6 Soal)</h3>
+          <p class="muted" style="margin-top: 0;">Setiap kalimat memiliki satu kesalahan gramatikal khas Passive Voice. Tulis ulang kalimat yang sudah benar.</p>
+          <div class="exercise-list" id="writing-edit-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER SOURCES -->
+    <footer class="block block-surface" style="margin-bottom: var(--space-lg);">
+      <span class="kicker">Sumber Materi Notebook</span>
+      <p style="margin: var(--space-sm) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+        Seluruh kaidah tata bahasa, tabel konjugasi <em>tenses</em>, teks bacaan <em>The Oscars</em>, dan butir latihan pada poster interaktif ini disusun langsung dari bahan ajar notebook: <strong>ACTIVE and PASSIVE Explanation.pdf</strong>, <strong>Active_Passive_cng.pdf</strong> (Lesson 2: The Passive Voice), <strong>Passive Voice.pdf</strong>, <strong>passive_forms_exercises.pdf</strong>, dan <strong>passive_forms_in context.pdf</strong>.
+      </p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATA SOURCES (All strings use backticks for apostrophe safety)
+       ============================================================ */
+    const SIM_PRESETS = [
+      {
+        tense: `Simple Past`,
+        activeSlots: [
+          { tag: `Subject (Pelaku)`, word: `I`, role: `role-subject` },
+          { tag: `Verb (Past)`, word: `drank`, role: `role-verb` },
+          { tag: `Object (Penerima)`, word: `two cups of coffee.`, role: `role-object` }
+        ],
+        passiveSlots: [
+          { tag: `Subject (Penerima)`, word: `Two cups of coffee`, role: `role-object` },
+          { tag: `Be + V3 (Past)`, word: `were drunk`, role: `role-verb` },
+          { tag: `Agent (Opsional)`, word: `(by me).`, role: `role-agent` }
+        ],
+        explainActive: `<strong>Kalimat Aktif:</strong> Fokus pada pelaku (<em>I</em>). Kata kerja <em>drank</em> berbentuk Past Simple.`,
+        explainPassive: `<strong>Kalimat Pasif:</strong> Objek jamak <em>two cups of coffee</em> menjadi subjek, memakai <em>were + drunk (V3)</em>. Frasa <em>by me</em> boleh dihilangkan.`
+      },
+      {
+        tense: `Simple Present`,
+        activeSlots: [
+          { tag: `Subject (Pelaku)`, word: `A committee`, role: `role-subject` },
+          { tag: `Verb (Present)`, word: `chooses`, role: `role-verb` },
+          { tag: `Object (Penerima)`, word: `the winner.`, role: `role-object` }
+        ],
+        passiveSlots: [
+          { tag: `Subject (Penerima)`, word: `The winner`, role: `role-object` },
+          { tag: `Be + V3 (Present)`, word: `is chosen`, role: `role-verb` },
+          { tag: `Agent`, word: `by a committee.`, role: `role-agent` }
+        ],
+        explainActive: `<strong>Kalimat Aktif:</strong> <em>A committee</em> melakukan aksi memilih pemenang.`,
+        explainPassive: `<strong>Kalimat Pasif:</strong> <em>The winner</em> (tunggal) memakai <em>is</em> + V3 <em>chosen</em>.`
+      },
+      {
+        tense: `Present Continuous`,
+        activeSlots: [
+          { tag: `Subject (Pelaku)`, word: `They`, role: `role-subject` },
+          { tag: `Verb (Continuous)`, word: `are presenting`, role: `role-verb` },
+          { tag: `Object (Penerima)`, word: `an award now.`, role: `role-object` }
+        ],
+        passiveSlots: [
+          { tag: `Subject (Penerima)`, word: `An award`, role: `role-object` },
+          { tag: `Be + being + V3`, word: `is being presented`, role: `role-verb` },
+          { tag: `Keterangan Waktu`, word: `now.`, role: `role-agent` }
+        ],
+        explainActive: `<strong>Kalimat Aktif:</strong> Subjek impersonal <em>they</em> sedang melakukan aksi sekarang.`,
+        explainPassive: `<strong>Kalimat Pasif:</strong> Ciri Continuous pasif adalah sisipan <strong>being</strong> sebelum V3 (<em>is being presented</em>).`
+      },
+      {
+        tense: `Present Perfect`,
+        activeSlots: [
+          { tag: `Subject (Pelaku)`, word: `They`, role: `role-subject` },
+          { tag: `Have + V3`, word: `have chosen`, role: `role-verb` },
+          { tag: `Object (Penerima)`, word: `the best movie.`, role: `role-object` }
+        ],
+        passiveSlots: [
+          { tag: `Subject (Penerima)`, word: `The best movie`, role: `role-object` },
+          { tag: `Has + been + V3`, word: `has been chosen.`, role: `role-verb` }
+        ],
+        explainActive: `<strong>Kalimat Aktif:</strong> Menggunakan <em>have + V3</em> karena subjeknya jamak (<em>they</em>).`,
+        explainPassive: `<strong>Kalimat Pasif:</strong> Ciri Perfect pasif adalah sisipan <strong>been</strong> sebelum V3; gunakan <em>has</em> karena <em>the best movie</em> tunggal.`
+      },
+      {
+        tense: `Modal (Can)`,
+        activeSlots: [
+          { tag: `Subject (Umum)`, word: `You`, role: `role-subject` },
+          { tag: `Modal + V1`, word: `can see`, role: `role-verb` },
+          { tag: `Object + Tempat`, word: `the movie on DVD.`, role: `role-object` }
+        ],
+        passiveSlots: [
+          { tag: `Subject (Penerima)`, word: `The movie`, role: `role-object` },
+          { tag: `Modal + be + V3`, word: `can be seen`, role: `role-verb` },
+          { tag: `Keterangan`, word: `on DVD.`, role: `role-agent` }
+        ],
+        explainActive: `<strong>Kalimat Aktif:</strong> Dalam percakapan, <em>you</em> merujuk pada orang secara umum.`,
+        explainPassive: `<strong>Kalimat Pasif:</strong> Setelah modal (<em>can, will, should</em>), selalu gunakan bentuk dasar <strong>be + V3</strong>.`
+      },
+      {
+        tense: `Pergeseran Pronomina`,
+        activeSlots: [
+          { tag: `Subject Pronoun`, word: `She`, role: `role-subject` },
+          { tag: `Verb (Past)`, word: `saw`, role: `role-verb` },
+          { tag: `Object Pronoun`, word: `him.`, role: `role-object` }
+        ],
+        passiveSlots: [
+          { tag: `Subject Pronoun`, word: `He`, role: `role-object` },
+          { tag: `Be + V3 (Past)`, word: `was seen`, role: `role-verb` },
+          { tag: `by + Object Pronoun`, word: `by her.`, role: `role-agent` }
+        ],
+        explainActive: `<strong>Kalimat Aktif:</strong> <em>She</em> sebagai subjek, <em>him</em> sebagai objek.`,
+        explainPassive: `<strong>Kalimat Pasif:</strong> <em>him</em> berubah menjadi subjek <strong>He</strong>, sedangkan <em>She</em> setelah <em>by</em> menjadi object pronoun <strong>her</strong>.`
+      }
+    ];
+
+    const TENSE_ROWS = [
+      { group: `simple`, name: `Present Simple`, pattern: `am / is / are + V3`, active: `I make a cake.`, passive: `A cake is made (by me).` },
+      { group: `continuous`, name: `Present Continuous`, pattern: `am / is / are + being + V3`, active: `I am making a cake.`, passive: `A cake is being made (by me).` },
+      { group: `simple`, name: `Past Simple`, pattern: `was / were + V3`, active: `I made a cake.`, passive: `A cake was made (by me).` },
+      { group: `continuous`, name: `Past Continuous`, pattern: `was / were + being + V3`, active: `I was making a cake.`, passive: `A cake was being made (by me).` },
+      { group: `perfect`, name: `Present Perfect`, pattern: `have / has + been + V3`, active: `I have made a cake.`, passive: `A cake has been made (by me).` },
+      { group: `perfect`, name: `Present Perfect Cont.`, pattern: `have / has + been being + V3`, active: `I have been making a cake.`, passive: `A cake has been being made (by me).` },
+      { group: `perfect`, name: `Past Perfect`, pattern: `had + been + V3`, active: `I had made a cake.`, passive: `A cake had been made (by me).` },
+      { group: `future`, name: `Future Simple (will / going to)`, pattern: `will / be going to + be + V3`, active: `I will make a cake. / They are going to pick it.`, passive: `A cake will be made. / It is going to be picked.` },
+      { group: `future`, name: `Future Perfect`, pattern: `will + have been + V3`, active: `I will have made a cake.`, passive: `A cake will have been made (by me).` },
+      { group: `future`, name: `Modal (can / should / must)`, pattern: `modal + be + V3`, active: `You can see the movie on DVD.`, passive: `The movie can be seen on DVD.` }
+    ];
+
+    const TWO_OBJ_MODES = [
+      `<strong>Aktif:</strong> They gave <u>Spielberg</u> (I.O.) <u>an award</u> (D.O.).<br><em>Atau:</em> He gave <u>me</u> the book / He gave the book <u>to me</u>.`,
+      `<strong>Pasif 1 (I.O. menjadi subjek):</strong> <u>Spielberg</u> was given an award.<br><em>Atau:</em> <u>I</u> was given the book (by him).`,
+      `<strong>Pasif 2 (D.O. menjadi subjek + <em>to</em>):</strong> <u>An award</u> was given <strong>to</strong> Spielberg.<br><em>Atau:</em> <u>The book</u> was given <strong>to</strong> me (by him).`
+    ];
+
+    const DUAL_VERBS = [
+      `<strong>leave:</strong><br>&bull; <em>Intransitif (pergi dari):</em> Disney <strong>left</strong> Kansas City in 1923. (Tidak bisa dipasifkan)<br>&bull; <em>Transitif (tertinggal/ditinggalkan):</em> The DVD <strong>was left</strong> in the DVD player.`,
+      `<strong>change:</strong><br>&bull; <em>Intransitif (proses alami):</em> Cartoons <strong>have changed</strong> a lot over the years.<br>&bull; <em>Transitif (diganti seseorang):</em> The light bulb <strong>was changed</strong> by the janitor.`,
+      `<strong>move:</strong><br>&bull; <em>Intransitif (bergerak sendiri):</em> Characters <strong>are moving</strong>.<br>&bull; <em>Transitif (dipindahkan):</em> The chairs <strong>were moved</strong> to another room.`
+    ];
+
+    /* Listening Data */
+    const LISTENING_GAPS = [
+      {
+        id: `lg0`,
+        audio: `Popcorn is sold in movie theaters.`,
+        before: `Popcorn `,
+        after: ` in movie theaters. (Simple Present: sell)`,
+        answers: [`is sold`],
+        hint: `Subjek popcorn tidak bisa dihitung (tunggal) &rarr; is + V3 dari sell.`
+      },
+      {
+        id: `lg1`,
+        audio: `When the awards ceremony started in 1929, 15 awards were presented.`,
+        before: `In 1929, 15 awards `,
+        after: `. (Simple Past: present)`,
+        answers: [`were presented`],
+        hint: `Tahun 1929 (masa lampau) + subjek jamak (15 awards) &rarr; were + presented.`
+      },
+      {
+        id: `lg2`,
+        audio: `Since 1953, Oscar night has been televised all over the world.`,
+        before: `Since 1953, Oscar night `,
+        after: ` all over the world. (Present Perfect: televise)`,
+        answers: [`has been televised`],
+        hint: `Since 1953 memakai Present Perfect + subjek tunggal &rarr; has been televised.`
+      },
+      {
+        id: `lg3`,
+        audio: `Parcels can be collected from the Post Office between 9 a.m. and 5 p.m.`,
+        before: `Parcels `,
+        after: ` from the Post Office between 9 a.m. and 5 p.m. (Modal: can / collect)`,
+        answers: [`can be collected`],
+        hint: `Setelah modal can, selalu pakai be + V3 &rarr; can be collected.`
+      },
+      {
+        id: `lg4`,
+        audio: `He got sacked from his job last week.`,
+        before: `He `,
+        after: ` from his job last week. (Informal Get-Passive: sack)`,
+        answers: [`got sacked`],
+        hint: `Bentuk lampau informal menggunakan get &rarr; got sacked.`
+      }
+    ];
+
+    const LISTENING_DICTS = [
+      {
+        id: `ld0`,
+        target: `Two cups of coffee were drunk by me.`,
+        context: `Konteks: Contoh pembuka kalimat pasif Simple Past.`
+      },
+      {
+        id: `ld1`,
+        target: `The winner is chosen by a committee.`,
+        context: `Konteks: Contoh Simple Present dengan pelaku spesifik.`
+      },
+      {
+        id: `ld2`,
+        target: `How much do actors get paid for a movie?`,
+        context: `Konteks: Pertanyaan menggunakan get-passive (memakai do).`
+      },
+      {
+        id: `ld3`,
+        target: `The church had been built in 1915.`,
+        context: `Konteks: Klausa subordinat Past Perfect tanpa agen.`
+      }
+    ];
+
+    /* Speaking Data */
+    const SPEAKING_CARDS = [
+      {
+        id: `sp0`,
+        cat: `tenses`,
+        label: `Present Simple`,
+        promptIndo: `Ubah kalimat aktif berikut menjadi pasif tanpa agen:`,
+        activeEn: `They sell popcorn in movie theaters.`,
+        modelEn: `Popcorn is sold in movie theaters.`,
+        tip: `Tekankan kata kerja "is SOLD". Subjek umum "they" dihilangkan.`
+      },
+      {
+        id: `sp1`,
+        cat: `tenses`,
+        label: `Present Continuous`,
+        promptIndo: `Ucapkan dalam bentuk pasif sedang berlangsung:`,
+        activeEn: `They are interviewing the winners.`,
+        modelEn: `The winners are being interviewed.`,
+        tip: `Jaga bunyi "are BE-ing IN-ter-viewed" (subjek jamak memakai are).`
+      },
+      {
+        id: `sp2`,
+        cat: `tenses`,
+        label: `Pertanyaan Pasif`,
+        promptIndo: `Ubah ke pertanyaan pasif (ingat: jangan pakai "did"):`,
+        activeEn: `Did they film it in Hollywood?`,
+        modelEn: `Was it filmed in Hollywood?`,
+        tip: `Gunakan "WAS it filmed", BUKAN "Did it filmed".`
+      },
+      {
+        id: `sp3`,
+        cat: `tenses`,
+        label: `Modal + Passive`,
+        promptIndo: `Sampaikan secara lebih formal tanpa kata "You":`,
+        activeEn: `You can see the movie on DVD.`,
+        modelEn: `The movie can be seen on DVD.`,
+        tip: `Pastikan "can BE SEEN" terdengar jelas.`
+      },
+      {
+        id: `sp4`,
+        cat: `twoobj`,
+        label: `Verba 2 Objek (Cara 1)`,
+        promptIndo: `Jadikan objek tidak langsung (Spielberg) sebagai subjek:`,
+        activeEn: `They gave Spielberg an award.`,
+        modelEn: `Spielberg was given an award.`,
+        tip: `Fokus pada penerima: "SPIEL-berg was GIV-en...".`
+      },
+      {
+        id: `sp5`,
+        cat: `twoobj`,
+        label: `Verba 2 Objek (Cara 2)`,
+        promptIndo: `Jadikan objek langsung (the book) sebagai subjek:`,
+        activeEn: `He gave me the book.`,
+        modelEn: `The book was given to me by him.`,
+        tip: `Jangan lupa preposisi "TO me" dan object pronoun "by HIM".`
+      },
+      {
+        id: `sp6`,
+        cat: `get`,
+        label: `Get-Passive (Negatif)`,
+        promptIndo: `Ubah kalimat informal ini ke bentuk negatif dengan get:`,
+        activeEn: `She got paid last Friday. (Ubah ke negatif)`,
+        modelEn: `She didn't get paid last Friday.`,
+        tip: `Selalu gunakan "DIDN'T get paid", bukan "wasn't get paid".`
+      },
+      {
+        id: `sp7`,
+        cat: `get`,
+        label: `Get-Passive (Aksi)`,
+        promptIndo: `Ucapkan secara percakapan menggunakan get:`,
+        activeEn: `A bus knocked her off her bike.`,
+        modelEn: `She got knocked off her bike by a bus.`,
+        tip: `Gunakan "got KNOCKED off" untuk kejadian/aksi mendadak.`
+      }
+    ];
+
+    /* Reading Data */
+    const READING_VERBS = [
+      { id: 0, text: `are given`, ans: `P`, why: `be (are) + V3 (given) = Pasif (Present Simple).` },
+      { id: 1, text: `started`, ans: `A`, why: `Ceremony melakukan aksi "started" (Past Simple Aktif, intransitif).` },
+      { id: 2, text: `were presented`, ans: `P`, why: `15 awards menerima aksi disajikan (were + V3) = Pasif.` },
+      { id: 3, text: `was attended`, ans: `P`, why: `be (was) + attended + by 250 people = Pasif.` },
+      { id: 4, text: `cost`, ans: `A`, why: `Tickets cost $10 = Aktif (harga tiket bernilai $10).` },
+      { id: 5, text: `are no longer sold`, ans: `P`, why: `be (are) + sold (V3) = Pasif negatif.` },
+      { id: 6, text: `were already known`, ans: `P`, why: `be (were) + known (V3) dengan adverbia "already" = Pasif.` },
+      { id: 7, text: `has been televised`, ans: `P`, why: `has + been + televised (V3) = Pasif Present Perfect.` },
+      { id: 8, text: `is seen`, ans: `P`, why: `be (is) + seen (V3) + by hundreds of millions = Pasif.` },
+      { id: 9, text: `watch`, ans: `A`, why: `Viewers melakukan aksi menonton = Aktif.` }
+    ];
+
+    const READING_QUESTIONS = [
+      {
+        id: `rq0`,
+        q: `Mengapa kalimat "Invitations are sent only to people involved in making the movies" tidak menyebutkan pelaku (by ...)?`,
+        options: [
+          `Karena pelakunya tidak tahu cara mengirim undangan`,
+          `Karena fokus kalimat pada undangan dan pelakunya sudah jelas/tidak penting disebut (pihak panitia Academy)`,
+          `Karena kalimat tersebut memakai kata kerja intransitif`
+        ],
+        ans: 1,
+        explain: `Menurut Bagian 2.4 sumber, pasif tanpa agen dipakai saat pelaku sudah jelas (obvious) atau tidak penting disebutkan.`
+      },
+      {
+        id: `rq1`,
+        q: `Berdasarkan teks, apa perbedaan prosedur pengumuman pemenang sebelum dan sesudah tahun 1941?`,
+        options: [
+          `Sebelum 1941 nama pemenang sudah diketahui dan dimuat di koran malam sebelumnya; kini ditaruh dalam amplop tersegel`,
+          `Sebelum 1941 acara disiarkan ke seluruh dunia; kini hanya untuk 250 orang`,
+          `Sebelum 1941 tidak ada kategori Best Actor`
+        ],
+        ans: 0,
+        explain: `Paragraf 3 teks menyatakan sebelum 1941 nama pemenang "were already known" dan "published in newspapers the night before".`
+      },
+      {
+        id: `rq2`,
+        q: `Benar atau Salah (dari latihan sumber): "We use the verb 'have' and the past participle to form the passive."`,
+        options: [`Benar (True)`, `Salah (False)`],
+        ans: 1,
+        explain: `Salah! Bentuk pasif dibentuk dengan kata kerja <strong>to be</strong> + Past Participle, bukan <em>have</em>.`
+      },
+      {
+        id: `rq3`,
+        q: `Benar atau Salah (dari latihan sumber): "You can't say who did the action when you're using the passive."`,
+        options: [`Benar (True)`, `Salah (False)`],
+        ans: 1,
+        explain: `Salah! Anda dapat menyebutkan pelaku dengan menambahkan <strong>by + agent</strong> jika ingin menonjolkan siapa yang melakukannya.`
+      },
+      {
+        id: `rq4`,
+        q: `Benar atau Salah (dari latihan sumber): "The passive is not always formal."`,
+        options: [`Benar (True)`, `Salah (False)`],
+        ans: 0,
+        explain: `Benar! Kalimat pasif juga sering digunakan dalam percakapan santai, terutama dengan <strong>get</strong> (<em>get paid, get sacked</em>).`
+      },
+      {
+        id: `rq5`,
+        q: `Benar atau Salah (dari latihan sumber): "In some contexts we can say 'they' or 'you' instead of using the passive."`,
+        options: [`Benar (True)`, `Salah (False)`],
+        ans: 0,
+        explain: `Benar! Contohnya: <em>You can collect parcels...</em> atau <em>They sell popcorn...</em> dalam percakapan sehari-hari.`
+      }
+    ];
+
+    /* Writing Data */
+    const WRITING_TRANSFORMS = [
+      {
+        id: `wt0`,
+        prompt: `They are interviewing the winners.`,
+        label: `Present Continuous (tanpa agen)`,
+        answers: [`the winners are being interviewed`],
+        hint: `Gunakan are + being + V3 (interviewed).`
+      },
+      {
+        id: `wt1`,
+        prompt: `They gave the actress an award.`,
+        label: `Verba 2 Objek (boleh pilih salah satu cara, tanpa agen)`,
+        answers: [`the actress was given an award`, `an award was given to the actress`],
+        hint: `Cara 1: The actress was given... | Cara 2: An award was given to...`
+      },
+      {
+        id: `wt2`,
+        prompt: `She saw him.`,
+        label: `Simple Past + Pergeseran Pronomina (pakai by ...)`,
+        answers: [`he was seen by her`],
+        hint: `him menjadi subjek He; She menjadi by her.`
+      },
+      {
+        id: `wt3`,
+        prompt: `I thought that Mary had kissed John.`,
+        label: `Klausa Subordinat (Past Perfect + by Mary)`,
+        answers: [`i thought that john had been kissed by mary`, `i thought john had been kissed by mary`],
+        hint: `Pertahankan "I thought that...", lalu pasifkan "John had been kissed by Mary".`
+      },
+      {
+        id: `wt4`,
+        prompt: `They will print the winners' names tomorrow.`,
+        label: `Future Simple (tanpa agen)`,
+        answers: [`the winners' names will be printed tomorrow`, `the winners names will be printed tomorrow`],
+        hint: `Subjeknya "The winners' names", diikuti "will be printed tomorrow".`
+      },
+      {
+        id: `wt5`,
+        prompt: `You can see the movie on DVD.`,
+        label: `Modal Passive (tanpa agen)`,
+        answers: [`the movie can be seen on dvd`],
+        hint: `Subjek "The movie" + can be + seen (V3) + on DVD.`
+      }
+    ];
+
+    const WRITING_EDITS = [
+      {
+        id: `we0`,
+        wrong: `My watch didn't made in Japan.`,
+        label: `Kesalahan: Memakai "didn't" untuk pasif be`,
+        answers: [`my watch wasn't made in japan`, `my watch was not made in japan`],
+        explain: `Jangan gunakan do/does/did dengan pasif be; gunakan <strong>wasn't made</strong>.`
+      },
+      {
+        id: `we1`,
+        wrong: `The accident was happened at 10:30 p.m.`,
+        label: `Kesalahan: Verba intransitif dipasifkan`,
+        answers: [`the accident happened at 10:30 p.m.`, `the accident happened at 10:30 pm`],
+        explain: `<em>Happen</em> adalah verba intransitif (tanpa objek) sehingga tidak punya bentuk pasif: <strong>happened</strong>.`
+      },
+      {
+        id: `we2`,
+        wrong: `The popcorn was eating by the child.`,
+        label: `Kesalahan: Tertukar bentuk -ing dengan V3`,
+        answers: [`the popcorn was eaten by the child`],
+        explain: `Pasif selalu memakai Past Participle (V3): <strong>was eaten</strong>, bukan <em>was eating</em>.`
+      },
+      {
+        id: `we3`,
+        wrong: `Tom Sawyer was written for Mark Twain.`,
+        label: `Kesalahan: Preposisi pelaku salah`,
+        answers: [`tom sawyer was written by mark twain`],
+        explain: `Gunakan preposisi <strong>by</strong> untuk menunjukkan pelaku (agent), bukan <em>for</em>.`
+      },
+      {
+        id: `we4`,
+        wrong: `The salad was prepared by she too.`,
+        label: `Kesalahan: Memakai subject pronoun setelah "by"`,
+        answers: [`the salad was prepared by her too`],
+        explain: `Setelah <em>by</em>, gunakan object pronoun: <strong>by her</strong>, bukan <em>by she</em>.`
+      },
+      {
+        id: `we5`,
+        wrong: `Were you get fired from your job?`,
+        label: `Kesalahan: Memakai "were" dengan get-passive`,
+        answers: [`did you get fired from your job`],
+        explain: `Pertanyaan dan kalimat negatif dengan <em>get</em> memakai <strong>do / does / did</strong>: <em>Did you get fired...?</em>`
+      }
+    ];
+
+    /* ============================================================
+       APPLICATION STATE (Persisted via notebookAppApi)
+       ============================================================ */
+    const DEFAULT_STATE = {
+      simPreset: 0,
+      simVoice: `active`,
+      tenseFilter: `all`,
+      agentTab: `no`,
+      twoObjMode: 0,
+      dualVerbIdx: 0,
+      speechRate: `0.95`,
+      speakingFilter: `all`,
+      listeningGaps: {},
+      listeningDicts: {},
+      speakingStatus: {},
+      readingVerbsGuess: {},
+      readingVerbsChecked: false,
+      readingMc: {},
+      writingTransforms: {},
+      writingEdits: {}
+    };
+
+    let appState = cloneState(DEFAULT_STATE);
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Ignore transient host error */
+        }
+      }
+    }
+
+    /* ============================================================
+       TEXT NORMALIZATION & SPEECH SYNTHESIS HELPERS
+       ============================================================ */
+    function normalizeAnswer(str) {
+      return String(str || ``)
+        .toLowerCase()
+        .replace(/[’‘`]/g, `'`)
+        .replace(/[“”]/g, `"`)
+        .replace(/[.,!?;:]+$/g, ``)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    function normalizeWord(w) {
+      return String(w || ``)
+        .toLowerCase()
+        .replace(/[’‘`]/g, `'`)
+        .replace(/^[.,!?;:"']+|[.,!?;:"']+$/g, ``)
+        .trim();
+    }
+
+    function speakText(text) {
+      if (!(`speechSynthesis` in window)) {
+        const msg = document.getElementById(`dashboard-status-msg`);
+        if (msg) msg.textContent = `Browser Anda tidak mendukung sintesis suara otomatis. Silakan gunakan tombol Petunjuk/Skrip.`;
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `en-US`;
+        utter.rate = parseFloat(appState.speechRate || `0.95`);
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang && v.lang.startsWith(`en`));
+        if (enVoice) utter.voice = enVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        /* Fallback silently */
+      }
+    }
+
+    function setSpeechRate(val) {
+      appState.speechRate = val;
+      persistState();
+    }
+
+    /* ============================================================
+       RENDER: SIMULATOR & GRAMMAR INFOGRAPHICS
+       ============================================================ */
+    function selectSimPreset(idx) {
+      appState.simPreset = idx;
+      renderSimulator();
+      persistState();
+    }
+
+    function setSimulatorVoice(mode) {
+      appState.simVoice = mode;
+      renderSimulator();
+      persistState();
+    }
+
+    function renderSimulator() {
+      const preset = SIM_PRESETS[appState.simPreset] || SIM_PRESETS[0];
+      const titleEl = document.getElementById(`sim-tense-title`);
+      const stageEl = document.getElementById(`syntax-stage`);
+      const expEl = document.getElementById(`sim-explanation`);
+      const btnA = document.getElementById(`btn-mode-active`);
+      const btnP = document.getElementById(`btn-mode-passive`);
+
+      if (titleEl) titleEl.textContent = preset.tense;
+      if (btnA) btnA.classList.toggle(`is-active`, appState.simVoice === `active`);
+      if (btnP) btnP.classList.toggle(`is-active`, appState.simVoice === `passive`);
+
+      for (let i = 0; i < SIM_PRESETS.length; i++) {
+        const pb = document.getElementById(`preset-` + i);
+        if (pb) pb.classList.toggle(`is-active`, i === appState.simPreset);
+      }
+
+      const slots = appState.simVoice === `active` ? preset.activeSlots : preset.passiveSlots;
+      if (stageEl) {
+        stageEl.innerHTML = slots.map(s => `
+          <div class="syntax-slot ${s.role}">
+            <span class="slot-tag">${s.tag}</span>
+            <div class="slot-word">${s.word}</div>
+          </div>
+        `).join(``);
+      }
+      if (expEl) {
+        expEl.innerHTML = appState.simVoice === `active` ? preset.explainActive : preset.explainPassive;
+      }
+    }
+
+    function filterTenseTable(group) {
+      appState.tenseFilter = group;
+      renderTenseTable();
+      persistState();
+    }
+
+    function renderTenseTable() {
+      const groups = [`all`, `simple`, `continuous`, `perfect`, `future`];
+      groups.forEach(g => {
+        const b = document.getElementById(`tf-` + g);
+        if (b) b.classList.toggle(`is-active`, appState.tenseFilter === g);
+      });
+
+      const tbody = document.getElementById(`tense-table-body`);
+      if (!tbody) return;
+      const filtered = appState.tenseFilter === `all`
+        ? TENSE_ROWS
+        : TENSE_ROWS.filter(r => r.group === appState.tenseFilter);
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td><span class="code-tag">${r.pattern}</span></td>
+          <td>${r.active}</td>
+          <td><strong>${r.passive}</strong></td>
+        </tr>
+      `).join(``);
+    }
+
+    function toggleAgentTab(tab) {
+      appState.agentTab = tab;
+      renderInfographicTabs();
+      persistState();
+    }
+
+    function selectTwoObjMode(idx) {
+      appState.twoObjMode = idx;
+      renderInfographicTabs();
+      persistState();
+    }
+
+    function selectDualVerb(idx) {
+      appState.dualVerbIdx = idx;
+      renderInfographicTabs();
+      persistState();
+    }
+
+    function renderInfographicTabs() {
+      const noPanel = document.getElementById(`agent-panel-no`);
+      const yesPanel = document.getElementById(`agent-panel-yes`);
+      const btnNo = document.getElementById(`btn-agent-no`);
+      const btnYes = document.getElementById(`btn-agent-yes`);
+      if (noPanel) noPanel.classList.toggle(`hidden`, appState.agentTab !== `no`);
+      if (yesPanel) yesPanel.classList.toggle(`hidden`, appState.agentTab !== `yes`);
+      if (btnNo) btnNo.classList.toggle(`is-active`, appState.agentTab === `no`);
+      if (btnYes) btnYes.classList.toggle(`is-active`, appState.agentTab === `yes`);
+
+      for (let i = 0; i < 3; i++) {
+        const tb = document.getElementById(`two-obj-` + i);
+        if (tb) tb.classList.toggle(`is-active`, appState.twoObjMode === i);
+        const db = document.getElementById(`dual-btn-` + i);
+        if (db) db.classList.toggle(`is-active`, appState.dualVerbIdx === i);
+      }
+
+      const twoDisp = document.getElementById(`two-obj-display`);
+      if (twoDisp) twoDisp.innerHTML = TWO_OBJ_MODES[appState.twoObjMode] || TWO_OBJ_MODES[0];
+
+      const dualDisp = document.getElementById(`dual-verb-box`);
+      if (dualDisp) dualDisp.innerHTML = DUAL_VERBS[appState.dualVerbIdx] || DUAL_VERBS[0];
+    }
+
+    /* ============================================================
+       SKILL 01: LISTENING RENDER & HANDLERS
+       ============================================================ */
+    function renderListening() {
+      const gapList = document.getElementById(`listening-gap-list`);
+      if (gapList) {
+        gapList.innerHTML = LISTENING_GAPS.map((item, idx) => {
+          const saved = appState.listeningGaps[item.id] || { value: ``, checked: false, ok: false, showScript: false };
+          const stateClass = saved.checked ? (saved.ok ? `state-correct` : `state-wrong`) : ``;
+          return `
+            <div class="exercise-item ${stateClass}">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <span class="label-caps">Gap-Fill #${idx + 1}</span>
+                <div style="display: flex; gap: var(--space-xs);">
+                  <button type="button" class="btn btn-sm btn-blue" onclick="playListeningGap(${idx})">
+                    <i data-lucide="volume-2" aria-hidden="true"></i> Putar Audio
+                  </button>
+                  <button type="button" class="btn btn-sm" onclick="toggleGapScript('${item.id}')">
+                    ${saved.showScript ? `Sembunyikan Skrip` : `Lihat Skrip`}
+                  </button>
+                </div>
+              </div>
+              <p style="margin: 0; font-weight: 500;">
+                ${item.before}
+                <span class="code-tag">________</span>
+                ${item.after}
+              </p>
+              ${saved.showScript ? `<div class="feedback-box"><strong>Skrip Audio:</strong> <em>&ldquo;${item.audio}&rdquo;</em></div>` : ``}
+              <div class="input-row">
+                <div class="input-group">
+                  <label class="field-label" for="gap-input-${item.id}">Isian Kata Kerja Pasif</label>
+                  <input type="text" id="gap-input-${item.id}" class="text-input" value="${escapeHtml(saved.value)}" onkeydown="if(event.key==='Enter') checkListeningGap(${idx})">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="checkListeningGap(${idx})">Periksa</button>
+              </div>
+              ${saved.checked ? `
+                <div class="feedback-box ${saved.ok ? `ok` : `err`}">
+                  ${saved.ok
+                    ? `Tepat sekali! Jawaban: <strong>${item.answers[0]}</strong>. ${item.hint}`
+                    : `Belum tepat. Petunjuk: ${item.hint}`}
+                </div>
+              ` : ``}
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const dictList = document.getElementById(`listening-dict-list`);
+      if (dictList) {
+        dictList.innerHTML = LISTENING_DICTS.map((item, idx) => {
+          const saved = appState.listeningDicts[item.id] || { value: ``, checked: false, ok: false, showScript: false };
+          const stateClass = saved.checked ? (saved.ok ? `state-correct` : `state-wrong`) : ``;
+          const diffHtml = saved.checked ? buildWordDiffHtml(item.target, saved.value) : ``;
+          return `
+            <div class="exercise-item ${stateClass}">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+                <div>
+                  <span class="label-caps">Dikte #${idx + 1}</span>
+                  <div style="font-size: 0.875rem; color: var(--on-surface-variant);">${item.context}</div>
+                </div>
+                <div style="display: flex; gap: var(--space-xs);">
+                  <button type="button" class="btn btn-sm btn-blue" onclick="playListeningDict(${idx})">
+                    <i data-lucide="volume-2" aria-hidden="true"></i> Putar Kalimat
+                  </button>
+                  <button type="button" class="btn btn-sm" onclick="toggleDictScript('${item.id}')">
+                    ${saved.showScript ? `Tutup Kunci` : `Buka Kunci`}
+                  </button>
+                </div>
+              </div>
+              ${saved.showScript ? `<div class="feedback-box"><strong>Kunci Kalimat:</strong> <em>${item.target}</em></div>` : ``}
+              <div class="input-row">
+                <div class="input-group">
+                  <label class="field-label" for="dict-input-${item.id}">Ketik Kalimat yang Anda Dengar</label>
+                  <input type="text" id="dict-input-${item.id}" class="text-input" value="${escapeHtml(saved.value)}" onkeydown="if(event.key==='Enter') checkListeningDict(${idx})">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="checkListeningDict(${idx})">Periksa Dikte</button>
+              </div>
+              ${saved.checked ? `
+                <div class="feedback-box ${saved.ok ? `ok` : `err`}">
+                  ${saved.ok ? `Sempurna! Semua kata dalam dikte sesuai.` : `Perbandingan kata demi kata (hijau = benar, merah = kurang/berbeda):`}
+                  ${diffHtml}
+                </div>
+              ` : ``}
+            </div>
+          `;
+        }).join(``);
+      }
+      refreshIcons();
+    }
+
+    function playListeningGap(idx) {
+      const item = LISTENING_GAPS[idx];
+      if (item) speakText(item.audio);
+    }
+
+    function toggleGapScript(id) {
+      const cur = appState.listeningGaps[id] || { value: ``, checked: false, ok: false, showScript: false };
+      const inp = document.getElementById(`gap-input-` + id);
+      if (inp) cur.value = inp.value;
+      cur.showScript = !cur.showScript;
+      appState.listeningGaps[id] = cur;
+      renderListening();
+      persistState();
+    }
+
+    function checkListeningGap(idx) {
+      const item = LISTENING_GAPS[idx];
+      if (!item) return;
+      const inp = document.getElementById(`gap-input-` + item.id);
+      const raw = inp ? inp.value : ``;
+      const norm = normalizeAnswer(raw);
+      const ok = item.answers.some(a => normalizeAnswer(a) === norm);
+      const prev = appState.listeningGaps[item.id] || {};
+      appState.listeningGaps[item.id] = { value: raw, checked: true, ok: ok, showScript: !!prev.showScript };
+      renderListening();
+      updateDashboard();
+      persistState();
+    }
+
+    function playListeningDict(idx) {
+      const item = LISTENING_DICTS[idx];
+      if (item) speakText(item.target);
+    }
+
+    function toggleDictScript(id) {
+      const cur = appState.listeningDicts[id] || { value: ``, checked: false, ok: false, showScript: false };
+      const inp = document.getElementById(`dict-input-` + id);
+      if (inp) cur.value = inp.value;
+      cur.showScript = !cur.showScript;
+      appState.listeningDicts[id] = cur;
+      renderListening();
+      persistState();
+    }
+
+    function checkListeningDict(idx) {
+      const item = LISTENING_DICTS[idx];
+      if (!item) return;
+      const inp = document.getElementById(`dict-input-` + item.id);
+      const raw = inp ? inp.value : ``;
+      const ok = normalizeAnswer(raw) === normalizeAnswer(item.target);
+      const prev = appState.listeningDicts[item.id] || {};
+      appState.listeningDicts[item.id] = { value: raw, checked: true, ok: ok, showScript: !!prev.showScript };
+      renderListening();
+      updateDashboard();
+      persistState();
+    }
+
+    function buildWordDiffHtml(target, attempt) {
+      const tWords = target.split(/\s+/);
+      const aWords = attempt.trim().split(/\s+/).map(normalizeWord);
+      return `<div class="diff-row">` + tWords.map((tw, i) => {
+        const match = aWords[i] && aWords[i] === normalizeWord(tw);
+        return `<span class="diff-word ${match ? `match` : `miss`}">${escapeHtml(tw)}</span>`;
+      }).join(``) + `</div>`;
+    }
+
+    /* ============================================================
+       SKILL 02: SPEAKING RENDER & HANDLERS
+       ============================================================ */
+    let speakingRevealed = {};
+    let speakingTranscripts = {};
+
+    function filterSpeakingCards(cat) {
+      appState.speakingFilter = cat;
+      renderSpeaking();
+      persistState();
+    }
+
+    function renderSpeaking() {
+      [`all`, `tenses`, `twoobj`, `get`].forEach(c => {
+        const b = document.getElementById(`sf-` + c);
+        if (b) b.classList.toggle(`is-active`, appState.speakingFilter === c);
+      });
+
+      const grid = document.getElementById(`speaking-cards-grid`);
+      if (!grid) return;
+
+      const list = appState.speakingFilter === `all`
+        ? SPEAKING_CARDS
+        : SPEAKING_CARDS.filter(c => c.cat === appState.speakingFilter);
+
+      const hasMic = (`SpeechRecognition` in window) || (`webkitSpeechRecognition` in window);
+
+      grid.innerHTML = list.map((card, i) => {
+        const status = appState.speakingStatus[card.id] || `pending`;
+        const cardClass = status === `mastered` ? `status-mastered` : (status === `retry` ? `status-retry` : ``);
+        const revealed = !!speakingRevealed[card.id];
+        const transcript = speakingTranscripts[card.id];
+
+        return `
+          <article class="drill-card ${cardClass}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+              <span class="kicker">${card.label}</span>
+              <span class="label-caps">${status === `mastered` ? `Lancar` : (status === `retry` ? `Ulangi` : `Belum Dinilai`)}</span>
+            </div>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">${card.promptIndo}</p>
+            <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.15rem; padding: var(--space-sm); background: var(--background); border: var(--border-medium);">
+              ${card.activeEn}
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs);">
+              <button type="button" class="btn btn-sm" onclick="speakCardPrompt('${card.id}')">
+                <i data-lucide="volume-2" aria-hidden="true"></i> Dengar Pemicu
+              </button>
+              <button type="button" class="btn btn-sm btn-blue" onclick="toggleRevealSpeaking('${card.id}')">
+                <i data-lucide="eye" aria-hidden="true"></i> ${revealed ? `Tutup Model` : `Buka Model`}
+              </button>
+              ${hasMic ? `
+                <button type="button" class="btn btn-sm" onclick="recordSpeakingCard('${card.id}')">
+                  <i data-lucide="mic" aria-hidden="true"></i> Rekam Suara
+                </button>
+              ` : ``}
+            </div>
+            ${transcript ? `<div class="feedback-box ${transcript.ok ? `ok` : ``}">${transcript.msg}</div>` : ``}
+            ${revealed ? `
+              <div class="callout-strip strip-blue" style="margin-top: 0;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+                  <strong>Model Pasif:</strong>
+                  <button type="button" class="btn btn-sm" onclick="speakCardModel('${card.id}')">
+                    <i data-lucide="play" aria-hidden="true"></i> Dengar Model
+                  </button>
+                </div>
+                <div style="font-family: var(--font-headline); font-weight: 700; font-size: 1.05rem; margin-block: var(--space-xs);">${card.modelEn}</div>
+                <div style="font-size: 0.85rem; color: var(--on-surface-variant);">${card.tip}</div>
+              </div>
+            ` : ``}
+            <div style="display: flex; gap: var(--space-xs); border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm); margin-top: auto;">
+              <button type="button" class="btn btn-sm btn-primary" style="flex: 1;" onclick="markSpeaking('${card.id}', 'mastered')">
+                <i data-lucide="check" aria-hidden="true"></i> Lancar
+              </button>
+              <button type="button" class="btn btn-sm" style="flex: 1;" onclick="markSpeaking('${card.id}', 'retry')">
+                Perlu Ulangi
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+      refreshIcons();
+    }
+
+    function speakCardPrompt(id) {
+      const c = SPEAKING_CARDS.find(x => x.id === id);
+      if (c) speakText(c.activeEn);
+    }
+
+    function speakCardModel(id) {
+      const c = SPEAKING_CARDS.find(x => x.id === id);
+      if (c) speakText(c.modelEn);
+    }
+
+    function toggleRevealSpeaking(id) {
+      speakingRevealed[id] = !speakingRevealed[id];
+      renderSpeaking();
+    }
+
+    function markSpeaking(id, st) {
+      appState.speakingStatus[id] = st;
+      renderSpeaking();
+      updateDashboard();
+      persistState();
+    }
+
+    function recordSpeakingCard(id) {
+      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const card = SPEAKING_CARDS.find(x => x.id === id);
+      if (!Rec || !card) return;
+      try {
+        const rec = new Rec();
+        rec.lang = `en-US`;
+        rec.interimResults = false;
+        speakingTranscripts[id] = { ok: false, msg: `Mendengarkan ucapan Anda...` };
+        renderSpeaking();
+        rec.onresult = function(ev) {
+          const spoken = ev.results[0][0].transcript;
+          const match = normalizeAnswer(spoken) === normalizeAnswer(card.modelEn);
+          speakingTranscripts[id] = {
+            ok: match,
+            msg: match
+              ? `Terdeteksi cocok: "${spoken}". Pengucapan sangat jelas!`
+              : `Terdeteksi: "${spoken}". Bandingkan dengan model jawaban.`
+          };
+          if (match) {
+            appState.speakingStatus[id] = `mastered`;
+            updateDashboard();
+            persistState();
+          }
+          renderSpeaking();
+        };
+        rec.onerror = function() {
+          speakingTranscripts[id] = { ok: false, msg: `Mikrofon tidak menerima suara. Gunakan latihan mandiri & tombol Buka Model.` };
+          renderSpeaking();
+        };
+        rec.start();
+      } catch (e) {
+        speakingTranscripts[id] = { ok: false, msg: `Pengenalan suara tidak tersedia di frame ini. Silakan latih secara lisan dan nilai mandiri.` };
+        renderSpeaking();
+      }
+    }
+
+    /* ============================================================
+       SKILL 03: READING RENDER & HANDLERS
+       ============================================================ */
+    function cycleVerbToken(idx) {
+      const cur = appState.readingVerbsGuess[idx] || ``;
+      const next = cur === `` ? `A` : (cur === `A` ? `P` : ``);
+      if (next === ``) {
+        delete appState.readingVerbsGuess[idx];
+      } else {
+        appState.readingVerbsGuess[idx] = next;
+      }
+      appState.readingVerbsChecked = false;
+      renderReading();
+      updateDashboard();
+      persistState();
+    }
+
+    function checkReadingVerbs() {
+      appState.readingVerbsChecked = true;
+      renderReading();
+      updateDashboard();
+      persistState();
+    }
+
+    function selectReadingMc(qId, optIdx) {
+      appState.readingMc[qId] = optIdx;
+      renderReading();
+      updateDashboard();
+      persistState();
+    }
+
+    function renderReading() {
+      let correctVerbs = 0;
+      READING_VERBS.forEach(rv => {
+        const el = document.getElementById(`vt-` + rv.id);
+        if (!el) return;
+        const g = appState.readingVerbsGuess[rv.id] || ``;
+        el.classList.remove(`guess-A`, `guess-P`, `checked-ok`, `checked-err`);
+        if (g === `A`) el.classList.add(`guess-A`);
+        if (g === `P`) el.classList.add(`guess-P`);
+        el.textContent = g ? `${rv.text} [${g}]` : rv.text;
+
+        if (appState.readingVerbsChecked) {
+          if (g === rv.ans) {
+            el.classList.add(`checked-ok`);
+            correctVerbs++;
+          } else {
+            el.classList.add(`checked-err`);
+          }
+        }
+      });
+
+      const vfb = document.getElementById(`reading-verbs-feedback`);
+      if (vfb) {
+        if (appState.readingVerbsChecked) {
+          vfb.classList.remove(`hidden`, `ok`, `err`);
+          vfb.classList.add(correctVerbs === READING_VERBS.length ? `ok` : `err`);
+          const wrongs = READING_VERBS.filter(rv => (appState.readingVerbsGuess[rv.id] || ``) !== rv.ans);
+          vfb.innerHTML = `<strong>Skor Identifikasi Verba: ${correctVerbs} / ${READING_VERBS.length}</strong>.` +
+            (wrongs.length
+              ? `<br>` + wrongs.map(w => `&bull; <em>${w.text}</em> = <strong>${w.ans === `A` ? `Aktif` : `Pasif`}</strong> (${w.why})`).join(`<br>`)
+              : ` Semua verba aktif dan pasif berhasil diidentifikasi dengan tepat!`);
+        } else {
+          vfb.classList.add(`hidden`);
+        }
+      }
+
+      const mcList = document.getElementById(`reading-mc-list`);
+      if (mcList) {
+        mcList.innerHTML = READING_QUESTIONS.map((item, idx) => {
+          const picked = appState.readingMc[item.id];
+          const answered = typeof picked === `number`;
+          const isOk = answered && picked === item.ans;
+          const stClass = answered ? (isOk ? `state-correct` : `state-wrong`) : ``;
+
+          return `
+            <div class="exercise-item ${stClass}">
+              <span class="label-caps">Soal Bacaan #${idx + 1}</span>
+              <div style="font-weight: 600;">${item.q}</div>
+              <div class="mc-options">
+                ${item.options.map((opt, oi) => `
+                  <button type="button" class="btn btn-sm mc-btn ${picked === oi ? `selected` : ``}" onclick="selectReadingMc('${item.id}', ${oi})">
+                    ${String.fromCharCode(65 + oi)}. ${opt}
+                  </button>
+                `).join(``)}
+              </div>
+              ${answered ? `
+                <div class="feedback-box ${isOk ? `ok` : `err`}">
+                  ${isOk ? `Benar! ` : `Kurang tepat. `}${item.explain}
+                </div>
+              ` : ``}
+            </div>
+          `;
+        }).join(``);
+      }
+      refreshIcons();
+    }
+
+    /* ============================================================
+       SKILL 04: WRITING RENDER & HANDLERS
+       ============================================================ */
+    function renderWriting() {
+      const tList = document.getElementById(`writing-transform-list`);
+      if (tList) {
+        tList.innerHTML = WRITING_TRANSFORMS.map((item, idx) => {
+          const saved = appState.writingTransforms[item.id] || { value: ``, checked: false, ok: false, showHint: false };
+          const stClass = saved.checked ? (saved.ok ? `state-correct` : `state-wrong`) : ``;
+          return `
+            <div class="exercise-item ${stClass}">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+                <span class="label-caps">Transformasi #${idx + 1} &bull; ${item.label}</span>
+                <button type="button" class="btn btn-sm" onclick="toggleTransformHint('${item.id}')">Petunjuk</button>
+              </div>
+              <div style="font-weight: 600;">Aktif: <em>${item.prompt}</em></div>
+              ${saved.showHint ? `<div class="feedback-box">${item.hint}</div>` : ``}
+              <div class="input-row">
+                <div class="input-group">
+                  <label class="field-label" for="wt-input-${item.id}">Tulis Kalimat Pasif</label>
+                  <input type="text" id="wt-input-${item.id}" class="text-input" value="${escapeHtml(saved.value)}" onkeydown="if(event.key==='Enter') checkWritingTransform(${idx})">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="checkWritingTransform(${idx})">Periksa</button>
+              </div>
+              ${saved.checked ? `
+                <div class="feedback-box ${saved.ok ? `ok` : `err`}">
+                  ${saved.ok
+                    ? `Tepat! Bentuk pasif Anda sudah akurat.`
+                    : `Belum sesuai. Contoh jawaban benar: <strong>${item.answers[0]}.</strong>`}
+                </div>
+              ` : ``}
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const eList = document.getElementById(`writing-edit-list`);
+      if (eList) {
+        eList.innerHTML = WRITING_EDITS.map((item, idx) => {
+          const saved = appState.writingEdits[item.id] || { value: ``, checked: false, ok: false };
+          const stClass = saved.checked ? (saved.ok ? `state-correct` : `state-wrong`) : ``;
+          return `
+            <div class="exercise-item ${stClass}">
+              <span class="label-caps">Sunting #${idx + 1} &bull; ${item.label}</span>
+              <div style="font-weight: 600; color: var(--error);">Kalimat Salah: <em>${item.wrong}</em></div>
+              <div class="input-row">
+                <div class="input-group">
+                  <label class="field-label" for="we-input-${item.id}">Tulis Kalimat Perbaikan</label>
+                  <input type="text" id="we-input-${item.id}" class="text-input" value="${escapeHtml(saved.value)}" onkeydown="if(event.key==='Enter') checkWritingEdit(${idx})">
+                </div>
+                <button type="button" class="btn btn-primary" onclick="checkWritingEdit(${idx})">Periksa</button>
+              </div>
+              ${saved.checked ? `
+                <div class="feedback-box ${saved.ok ? `ok` : `err`}">
+                  ${saved.ok
+                    ? `Perbaikan tepat! ${item.explain}`
+                    : `Masih keliru. Jawaban benar: <strong>${item.answers[0]}.</strong> (${item.explain})`}
+                </div>
+              ` : ``}
+            </div>
+          `;
+        }).join(``);
+      }
+      refreshIcons();
+    }
+
+    function toggleTransformHint(id) {
+      const cur = appState.writingTransforms[id] || { value: ``, checked: false, ok: false, showHint: false };
+      const inp = document.getElementById(`wt-input-` + id);
+      if (inp) cur.value = inp.value;
+      cur.showHint = !cur.showHint;
+      appState.writingTransforms[id] = cur;
+      renderWriting();
+      persistState();
+    }
+
+    function checkWritingTransform(idx) {
+      const item = WRITING_TRANSFORMS[idx];
+      if (!item) return;
+      const inp = document.getElementById(`wt-input-` + item.id);
+      const raw = inp ? inp.value : ``;
+      const norm = normalizeAnswer(raw);
+      const ok = item.answers.some(a => normalizeAnswer(a) === norm);
+      const prev = appState.writingTransforms[item.id] || {};
+      appState.writingTransforms[item.id] = { value: raw, checked: true, ok: ok, showHint: !!prev.showHint };
+      renderWriting();
+      updateDashboard();
+      persistState();
+    }
+
+    function checkWritingEdit(idx) {
+      const item = WRITING_EDITS[idx];
+      if (!item) return;
+      const inp = document.getElementById(`we-input-` + item.id);
+      const raw = inp ? inp.value : ``;
+      const norm = normalizeAnswer(raw);
+      const ok = item.answers.some(a => normalizeAnswer(a) === norm);
+      appState.writingEdits[item.id] = { value: raw, checked: true, ok: ok };
+      renderWriting();
+      updateDashboard();
+      persistState();
+    }
+
+    /* ============================================================
+       DASHBOARD SCORING, BAUHAUS SVG BAR CHART, EXPORT & RESET
+       ============================================================ */
+    function computeScores() {
+      const lGapOk = LISTENING_GAPS.filter(x => appState.listeningGaps[x.id] && appState.listeningGaps[x.id].ok).length;
+      const lDictOk = LISTENING_DICTS.filter(x => appState.listeningDicts[x.id] && appState.listeningDicts[x.id].ok).length;
+      const listening = lGapOk + lDictOk;
+
+      const speaking = SPEAKING_CARDS.filter(c => appState.speakingStatus[c.id] === `mastered`).length;
+
+      let readingVerbsOk = 0;
+      if (appState.readingVerbsChecked) {
+        readingVerbsOk = READING_VERBS.filter(rv => appState.readingVerbsGuess[rv.id] === rv.ans).length;
+      }
+      const readingMcOk = READING_QUESTIONS.filter(q => appState.readingMc[q.id] === q.ans).length;
+      const reading = readingVerbsOk + readingMcOk;
+
+      const wTransOk = WRITING_TRANSFORMS.filter(w => appState.writingTransforms[w.id] && appState.writingTransforms[w.id].ok).length;
+      const wEditOk = WRITING_EDITS.filter(w => appState.writingEdits[w.id] && appState.writingEdits[w.id].ok).length;
+      const writing = wTransOk + wEditOk;
+
+      return {
+        listening, listeningMax: 9,
+        speaking, speakingMax: 8,
+        reading, readingMax: 16,
+        writing, writingMax: 12,
+        total: listening + speaking + reading + writing,
+        totalMax: 45
+      };
+    }
+
+    function updateDashboard() {
+      const s = computeScores();
+      const pct = Math.round((s.total / s.totalMax) * 100);
+
+      const pctEl = document.getElementById(`kpi-percent`);
+      const fracEl = document.getElementById(`kpi-fraction`);
+      const msgEl = document.getElementById(`dashboard-status-msg`);
+
+      if (pctEl) pctEl.textContent = pct + `%`;
+      if (fracEl) fracEl.textContent = `${s.total} / ${s.totalMax}`;
+      if (msgEl) {
+        if (s.total === 0) {
+          msgEl.textContent = `Belum ada latihan selesai. Mulai dari bagian mana saja di bawah ini!`;
+        } else if (pct < 50) {
+          msgEl.textContent = `Progres berjalan baik (${s.total} poin). Terus lengkapi 4 keterampilan bahasa!`;
+        } else if (pct < 100) {
+          msgEl.textContent = `Hebat! Sudah menguasai ${pct}% materi Active & Passive Voice.`;
+        } else {
+          msgEl.textContent = `Luar biasa! Seluruh 45 butir latihan di 4 keterampilan selesai sempurna.`;
+        }
+      }
+
+      const sl = document.getElementById(`score-listening`);
+      const ss = document.getElementById(`score-speaking`);
+      const sr = document.getElementById(`score-reading`);
+      const sw = document.getElementById(`score-writing`);
+      if (sl) sl.textContent = `Listening: ${s.listening} / ${s.listeningMax}`;
+      if (ss) ss.textContent = `Speaking: ${s.speaking} / ${s.speakingMax}`;
+      if (sr) sr.textContent = `Reading: ${s.reading} / ${s.readingMax}`;
+      if (sw) sw.textContent = `Writing: ${s.writing} / ${s.writingMax}`;
+
+      renderBauhausChart(s);
+    }
+
+    function renderBauhausChart(s) {
+      const box = document.getElementById(`mastery-chart`);
+      if (!box) return;
+      const rows = [
+        { label: `LISTENING`, val: s.listening, max: s.listeningMax, fill: `var(--data-2)` },
+        { label: `SPEAKING`, val: s.speaking, max: s.speakingMax, fill: `var(--data-3)` },
+        { label: `READING`, val: s.reading, max: s.readingMax, fill: `var(--data-1)` },
+        { label: `WRITING`, val: s.writing, max: s.writingMax, fill: `var(--data-4)` }
+      ];
+
+      const W = 380, barMaxW = 195, startX = 108, rowH = 34;
+      let barsSvg = ``;
+      rows.forEach((r, idx) => {
+        const y = 12 + idx * rowH;
+        const pct = r.max > 0 ? (r.val / r.max) : 0;
+        const w = Math.max(pct * barMaxW, pct > 0 ? 6 : 0);
+        barsSvg += `
+          <text x="0" y="${y + 15}" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--on-surface)" letter-spacing="0.06em">${r.label}</text>
+          <rect x="${startX}" y="${y}" width="${barMaxW}" height="20" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="${startX}" y="${y}" width="${w}" height="20" fill="${r.fill}" stroke="var(--outline)" stroke-width="2" />
+          <text x="${startX + barMaxW + 10}" y="${y + 15}" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--on-surface)">${r.val}/${r.max}</text>
+        `;
+      });
+
+      box.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 152" width="100%" height="152" aria-hidden="true">
+          <line x1="${startX}" y1="6" x2="${startX}" y2="146" stroke="var(--outline)" stroke-width="2" />
+          ${barsSvg}
+        </svg>
+      `;
+    }
+
+    function exportProgressReport() {
+      const s = computeScores();
+      const lines = [
+        `LAPORAN BELAJAR: ACTIVE & PASSIVE VOICE`,
+        `=======================================`,
+        `Total Penguasaan : ${Math.round((s.total / s.totalMax) * 100)}% (${s.total} / ${s.totalMax})`,
+        `- 01 Listening   : ${s.listening} / ${s.listeningMax}`,
+        `- 02 Speaking    : ${s.speaking} / ${s.speakingMax}`,
+        `- 03 Reading     : ${s.reading} / ${s.readingMax}`,
+        `- 04 Writing     : ${s.writing} / ${s.writingMax}`,
+        ``,
+        `Sumber Materi: ACTIVE and PASSIVE Explanation.pdf, Active_Passive_cng.pdf, Passive Voice.pdf`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `laporan_active_passive_voice.txt`
+        });
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Klik Lagi Untuk Reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> Reset Progres`;
+      appState = cloneState(DEFAULT_STATE);
+      speakingRevealed = {};
+      speakingTranscripts = {};
+      renderAll();
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderAll() {
+      const rateSel = document.getElementById(`speech-rate`);
+      if (rateSel) rateSel.value = appState.speechRate || `0.95`;
+      renderSimulator();
+      renderTenseTable();
+      renderInfographicTabs();
+      renderListening();
+      renderSpeaking();
+      renderReading();
+      renderWriting();
+      updateDashboard();
+      refreshIcons();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneState(DEFAULT_STATE), saved);
+          }
+        } catch (e) {
+          /* Start fresh */
+        }
+      }
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
